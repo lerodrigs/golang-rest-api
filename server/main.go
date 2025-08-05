@@ -1,0 +1,17 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+)
+
+func main() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		log.Print("Hello World.")
+		fmt.Fprintf(w, "Hello World!")
+	})
+
+	fmt.Println("Servidor iniciado na porta 8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
